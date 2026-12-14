@@ -20,6 +20,7 @@ data/
 
 # 只留在这台电脑上，不放到 GitHub
 pages/4_🐛_问题报告.py
+pages/5_📊_日志查看.py
 pages/7_👥_家长会查阅.py
 src/english_toolkit/parent_meeting.py
 

@@ -9,6 +9,7 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
 has_issues = (ROOT / "pages" / "4_🐛_问题报告.py").is_file()
+has_logs = (ROOT / "pages" / "5_📊_日志查看.py").is_file()
 has_parent_meeting = (ROOT / "pages" / "7_👥_家长会查阅.py").is_file()
 
 st.set_page_config(
@@ -18,7 +19,7 @@ st.set_page_config(
 )
 
 st.title("🎓 教学工具集")
-st.caption("在自己的电脑上使用。从左边选功能。用完后关掉启动时的窗口，工具就停了。")
+st.caption("从左边选功能。用完后关掉这个窗口，工具就停了。")
 st.markdown("---")
 
 st.header("欢迎使用教学工具集！")
@@ -97,13 +98,14 @@ if has_issues:
         """)
     next_slot = col6
 
-with next_slot:
-    st.subheader("📊 日志查看")
-    st.markdown("""
-    **功能**：查看系统运行日志（管理员）
+if has_logs:
+    with next_slot:
+        st.subheader("📊 日志查看")
+        st.markdown("""
+        **功能**：查看系统运行日志（管理员）
 
-    👉 左侧 **"📊 日志查看"**
-    """)
+        👉 左侧 **"📊 日志查看"**
+        """)
 
 if has_parent_meeting:
     st.subheader("👥 家长会查阅")

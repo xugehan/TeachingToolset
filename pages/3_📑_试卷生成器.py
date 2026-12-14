@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """把原来的上海高中英语试卷生成器嵌进教学工具集，作为其中一个工具。"""
 
+import os
+
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -11,7 +13,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-EXAM_PORT = 4173
+EXAM_PORT = int(os.environ.get("EXAM_PORT", "4173"))
 
 
 def exam_url() -> str:
