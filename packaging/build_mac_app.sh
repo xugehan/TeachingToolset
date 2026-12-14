@@ -62,6 +62,10 @@ rsync -a \
   --exclude '每周听写重默.md' \
   --exclude '大默写分析.md' \
   --exclude '周练成绩分析.md' \
+  --exclude 'skills/' \
+  --exclude '.cursor/' \
+  --exclude '.claude/' \
+  --exclude '.agents/' \
   --exclude '.DS_Store' \
   "$ROOT/" "$STAGE/"
 mkdir -p "$STAGE/exam-paper"
