@@ -12,7 +12,7 @@ st.set_page_config(
 )
 
 st.title("🎓 教学工具集")
-st.caption("多功能教学材料生成工具 - 提升教学效率")
+st.caption("在自己的电脑上使用。从左边选功能。用完后关掉启动时的窗口，工具就停了。")
 st.markdown("---")
 
 st.header("欢迎使用教学工具集！")
@@ -96,6 +96,13 @@ with col6:
     👉 左侧 **"📊 日志查看"**
     """)
 
+st.subheader("👥 家长会查阅")
+st.markdown("""
+按班级或姓名查看已经整理好的成绩。这台电脑上需要另有成绩册。没有成绩册时，打开会看到说明，不影响上面几项。
+
+👉 左侧 **"👥 家长会查阅"**
+""")
+
 st.markdown("---")
 
 with st.expander("🚀 快速开始", expanded=False):
@@ -105,6 +112,7 @@ with st.expander("🚀 快速开始", expanded=False):
     3. 成绩小分条：下载 Excel 模板并上传
     4. 试卷生成器：勾选题型 → 进入组卷 → 导出 Word
     5. 英文报阅读：上传 SSP PDF → 勾选篇目 → 导出试卷 Word / 答案 Word，并可生成门口易测答题纸
+    6. 家长会查阅：只有这台电脑已经放好成绩册才能查
     """)
 
 st.markdown("""
