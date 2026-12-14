@@ -3,7 +3,13 @@
 教学工具集 - 主页
 """
 
+from pathlib import Path
+
 import streamlit as st
+
+ROOT = Path(__file__).resolve().parent
+has_issues = (ROOT / "pages" / "4_🐛_问题报告.py").is_file()
+has_parent_meeting = (ROOT / "pages" / "7_👥_家长会查阅.py").is_file()
 
 st.set_page_config(
     page_title="教学工具集",
@@ -80,15 +86,18 @@ with col4:
     👉 左侧 **"📰 英文报阅读排版"**
     """)
 
-with col5:
-    st.subheader("🐛 问题报告")
-    st.markdown("""
-    **功能**：报告和追踪使用问题
+next_slot = col5
+if has_issues:
+    with col5:
+        st.subheader("🐛 问题报告")
+        st.markdown("""
+        **功能**：报告和追踪使用问题
 
-    👉 左侧 **"🐛 问题报告"**
-    """)
+        👉 左侧 **"🐛 问题报告"**
+        """)
+    next_slot = col6
 
-with col6:
+with next_slot:
     st.subheader("📊 日志查看")
     st.markdown("""
     **功能**：查看系统运行日志（管理员）
@@ -96,12 +105,13 @@ with col6:
     👉 左侧 **"📊 日志查看"**
     """)
 
-st.subheader("👥 家长会查阅")
-st.markdown("""
-按班级或姓名查看已经整理好的成绩。这台电脑上需要另有成绩册。没有成绩册时，打开会看到说明，不影响上面几项。
+if has_parent_meeting:
+    st.subheader("👥 家长会查阅")
+    st.markdown("""
+    按班级或姓名查看已经整理好的成绩。这台电脑上需要另有成绩册。没有成绩册时，打开会看到说明，不影响上面几项。
 
-👉 左侧 **"👥 家长会查阅"**
-""")
+    👉 左侧 **"👥 家长会查阅"**
+    """)
 
 st.markdown("---")
 
@@ -112,8 +122,9 @@ with st.expander("🚀 快速开始", expanded=False):
     3. 成绩小分条：下载 Excel 模板并上传
     4. 试卷生成器：勾选题型 → 进入组卷 → 导出 Word
     5. 英文报阅读：上传 SSP PDF → 勾选篇目 → 导出试卷 Word / 答案 Word，并可生成门口易测答题纸
-    6. 家长会查阅：只有这台电脑已经放好成绩册才能查
     """)
+    if has_parent_meeting:
+        st.markdown("6. 家长会查阅：只有这台电脑已经放好成绩册才能查")
 
 st.markdown("""
 <div style="text-align: center; color: #666; padding: 20px;">
